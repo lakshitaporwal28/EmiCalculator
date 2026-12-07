@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMI Calculator | Loan Repayment Estimator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="app-header">
+      <div class="brand-badge">Loan Planner</div>
+      <h1>EMI Calculator</h1>
+      <p class="subtitle">Estimate your monthly loan instalment, total interest, and overall repayment schedule.</p>
+    </header>
+
+    <main class="calculator-card" aria-label="EMI Calculator">
+      <!-- Left Column: Loan Input Form -->
+      <section class="input-section" aria-labelledby="input-heading">
+        <h2 id="input-heading" class="section-title">Loan Details</h2>
+
+        <form id="emi-form" novalidate>
+          <!-- Loan Amount Input -->
+          <div class="form-group">
+            <label for="loan-amount">Loan Amount (₹)</label>
+            <div class="input-wrapper">
+              <span class="input-prefix" aria-hidden="true">₹</span>
+              <input
+                type="number"
+                id="loan-amount"
+                name="loanAmount"
+                placeholder="e.g. 500000"
+                min="1"
+                step="any"
+                inputmode="decimal"
+                aria-describedby="loan-amount-error"
+              >
+            </div>
+            <p class="error-message" id="loan-amount-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Annual Interest Rate Input -->
+          <div class="form-group">
+            <label for="interest-rate">Annual Interest Rate (%)</label>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                id="interest-rate"
+                name="interestRate"
+                placeholder="e.g. 8.5"
+                min="0"
+                step="any"
+                inputmode="decimal"
+                aria-describedby="interest-rate-error"
+              >
+              <span class="input-suffix" aria-hidden="true">%</span>
+            </div>
+            <p class="error-message" id="interest-rate-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Loan Tenure Input -->
+          <div class="form-group">
+            <label for="loan-tenure">Loan Tenure (Years)</label>
+            <div class="input-wrapper">
+              <input
+                type="number"
+                id="loan-tenure"
+                name="loanTenure"
+                placeholder="e.g. 5"
+                min="0.1"
+                step="any"
+                inputmode="decimal"
+                aria-describedby="loan-tenure-error"
+              >
+              <span class="input-suffix" aria-hidden="true">Yrs</span>
+            </div>
+            <p class="error-message" id="loan-tenure-error" role="alert" aria-live="polite"></p>
+          </div>
+
+          <!-- Form Action Buttons -->
+          <div class="button-group">
+            <button type="submit" id="calculate-btn" class="btn btn-primary">
+              Calculate EMI
+            </button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">
+              Reset
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Right Column: Calculation Results -->
+      <section class="results-section" aria-labelledby="results-heading" aria-live="polite">
+        <h2 id="results-heading" class="section-title">Repayment Summary</h2>
+
+        <!-- Primary Highlighted Result: Monthly EMI -->
+        <div class="emi-highlight-box">
+          <span class="emi-label">Monthly EMI</span>
+          <strong id="monthly-emi" class="emi-value">₹0.00</strong>
+          <span id="tenure-note" class="emi-subtext">Enter loan details and click Calculate EMI</span>
+        </div>
+
+        <!-- Breakdown Details -->
+        <dl class="breakdown-list">
+          <div class="breakdown-item">
+            <dt>
+              <span class="dot dot-principal" aria-hidden="true"></span>
+              Total Loan Amount (Principal)
+            </dt>
+            <dd id="total-principal">₹0.00</dd>
+          </div>
+          <div class="breakdown-item">
+            <dt>
+              <span class="dot dot-interest" aria-hidden="true"></span>
+              Total Interest Payable
+            </dt>
+            <dd id="total-interest">₹0.00</dd>
+          </div>
+          <div class="breakdown-item breakdown-total">
+            <dt>Total Payment (Principal + Interest)</dt>
+            <dd id="total-payment">₹0.00</dd>
+          </div>
+        </dl>
+
+        <!-- Visual Ratio Bar -->
+        <div class="ratio-container" aria-hidden="true">
+          <div class="ratio-bar">
+            <div id="principal-bar" class="ratio-principal" style="width: 100%;"></div>
+            <div id="interest-bar" class="ratio-interest" style="width: 0%;"></div>
+          </div>
+          <div class="ratio-legend">
+            <span id="principal-percent">Principal: 0%</span>
+            <span id="interest-percent">Interest: 0%</span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

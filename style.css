@@ -1,0 +1,441 @@
+/* ==========================================================================
+   Base & Reset Styles
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-navy-900: #0b1f3a;
+  --color-navy-800: #0f2942;
+  --color-navy-700: #1a3c61;
+  --color-navy-100: #e8eef5;
+  --color-accent: #2563eb;
+  --color-bg: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f8fafc;
+  --color-border: #dce3ec;
+  --color-border-focus: #1a3c61;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+  --color-error: #dc2626;
+  --color-error-bg: #fef2f2;
+  --color-interest: #60a5fa;
+  --shadow-card: 0 10px 30px rgba(15, 41, 66, 0.08);
+  --radius-lg: 14px;
+  --radius-md: 8px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Layout Container & Header
+   ========================================================================== */
+.page-wrapper {
+  width: 100%;
+  max-width: 920px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.brand-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-navy-800);
+  background-color: var(--color-navy-100);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.app-header h1 {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--color-navy-900);
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   Main Calculator Card
+   ========================================================================== */
+.calculator-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.input-section,
+.results-section {
+  padding: 32px;
+}
+
+.input-section {
+  border-right: 1px solid var(--color-border);
+}
+
+.results-section {
+  background-color: var(--color-surface-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.section-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-navy-900);
+  margin-bottom: 22px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+/* ==========================================================================
+   Form Inputs & Validation States
+   ========================================================================== */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+}
+
+.input-wrapper {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  overflow: hidden;
+}
+
+.input-wrapper:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 3px rgba(15, 41, 66, 0.1);
+}
+
+.input-wrapper.has-error {
+  border-color: var(--color-error);
+  background-color: var(--color-error-bg);
+}
+
+.input-wrapper.has-error:focus-within {
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.input-prefix,
+.input-suffix {
+  padding: 0 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-subtle);
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  user-select: none;
+}
+
+.input-prefix {
+  border-right: 1px solid var(--color-border);
+}
+
+.input-suffix {
+  border-left: 1px solid var(--color-border);
+}
+
+.input-wrapper input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.input-wrapper input::placeholder {
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+/* Remove default browser number spinners for a cleaner financial input */
+.input-wrapper input[type="number"]::-webkit-inner-spin-button,
+.input-wrapper input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.input-wrapper input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+.error-message {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-error);
+  min-height: 18px;
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.button-group {
+  display: flex;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.btn {
+  flex: 1;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-navy-800);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--color-navy-800);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-navy-700);
+}
+
+.btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-navy-800);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-navy-100);
+  border-color: #cbd5e1;
+}
+
+/* ==========================================================================
+   Results Section
+   ========================================================================== */
+.emi-highlight-box {
+  background: linear-gradient(135deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 22px 20px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.emi-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #cbd5e1;
+  margin-bottom: 6px;
+}
+
+.emi-value {
+  display: block;
+  font-size: 2.125rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.emi-subtext {
+  display: block;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  margin-top: 8px;
+}
+
+.breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.breakdown-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.925rem;
+}
+
+.breakdown-item dt {
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.breakdown-item dd {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.breakdown-total {
+  padding-top: 14px;
+  border-top: 1px dashed var(--color-border);
+  font-size: 0.975rem;
+}
+
+.breakdown-total dt {
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+.breakdown-total dd {
+  font-weight: 700;
+  color: var(--color-navy-900);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.dot-principal {
+  background-color: var(--color-navy-800);
+}
+
+.dot-interest {
+  background-color: var(--color-interest);
+}
+
+/* Ratio Bar */
+.ratio-container {
+  padding-top: 4px;
+}
+
+.ratio-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--color-border);
+  margin-bottom: 8px;
+}
+
+.ratio-principal {
+  background-color: var(--color-navy-800);
+  transition: width 0.25s ease;
+}
+
+.ratio-interest {
+  background-color: var(--color-interest);
+  transition: width 0.25s ease;
+}
+
+.ratio-legend {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .calculator-card {
+    grid-template-columns: 1fr;
+  }
+
+  .input-section {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .input-section,
+  .results-section {
+    padding: 24px 20px;
+  }
+
+  .app-header h1 {
+    font-size: 1.6rem;
+  }
+
+  .emi-value {
+    font-size: 1.85rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .button-group {
+    flex-direction: column;
+  }
+
+  .breakdown-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .breakdown-item dd {
+    text-align: left;
+  }
+}
